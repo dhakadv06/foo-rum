@@ -1,103 +1,193 @@
-import Image from "next/image";
+"use client";
+
+import Header from "./components/common/Header";
+import { useState, useRef, useCallback, useEffect } from "react";
+import TopToolbar from "./components/feed/composer/TopToolbar";
+import MainTextArea, { MainTextAreaRef } from "./components/feed/composer/MainTextArea";
+import BottomToolbar from "./components/feed/composer/BottomToolbar";
+import PillContainer from './components/common/PillContainer';
+import Post from "./components/feed/Post";
+import { usePosts } from "./hooks/usePosts";
+import { useToast } from "./contexts/ToastContext";
+import { ErrorBoundary } from "./components/ui/ErrorBoundary";
+
+// Full Page Mobile Component
+const MobilePage = () => (
+  <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+    <div className="max-w-md mx-auto">
+      {/* Header for mobile */}
+      <PillContainer>
+        <div className="my-8">
+          <h1 className="text-2xl font-bold text-gray-800 mb-2">Foo-rum</h1>
+          </div>
+
+        {/* Main mobile message */}
+        <div className="p-8">
+          <div className="text-6xl mb-10">💻🎯</div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">Desktop-Only Implementation</h2>
+          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+            This coding challenge focuses on desktop features due to time constraints.
+          </p>
+        </div>
+      </PillContainer>
+    </div>
+  </div>
+);
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const { showToast } = useToast();
+  const { posts, createPost, isLoading, error, clearError } = usePosts();
+  const [isMobile, setIsMobile] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+  const [activeFormat, setActiveFormat] = useState<string | null>(null);
+  const [activeListFormat, setActiveListFormat] = useState<string | null>(null);
+  const [isQuotesActive, setIsQuotesActive] = useState(false);
+  const [isScriptActive, setIsScriptActive] = useState(false);
+  const [indicatorPosition, setIndicatorPosition] = useState(0);
+  const [listIndicatorPosition, setListIndicatorPosition] = useState(0);
+  const [quotesScriptIndicatorPosition, setQuotesScriptIndicatorPosition] = useState(0);
+  const [isSwitching, setIsSwitching] = useState(false);
+  const [isListSwitching, setIsListSwitching] = useState(false);
+
+  const textAreaRef = useRef<MainTextAreaRef>(null);
+
+  const handleFormatClick = (format: string) => {
+    showToast("Function not implemented", 'info', 2000);
+    setActiveFormat(activeFormat === format ? null : format);
+    setIndicatorPosition(format === 'bold' ? 0 : format === 'italic' ? 30 : 60);
+    setIsSwitching(true);
+    setTimeout(() => setIsSwitching(false), 300);
+  };
+
+  const handleListFormatClick = (format: string) => {
+    showToast("Function not implemented", 'info', 2000);
+    setActiveListFormat(activeListFormat === format ? null : format);
+    setListIndicatorPosition(format === 'ordered' ? 0 : 30);
+    setIsListSwitching(true);
+    setTimeout(() => setIsListSwitching(false), 300);
+  };
+
+  const handleQuotesClick = () => {
+    showToast("Function not implemented", 'info', 2000);
+    setIsQuotesActive(!isQuotesActive);
+    setIsScriptActive(false);
+    setQuotesScriptIndicatorPosition(0);
+  };
+
+  const handleScriptClick = () => {
+    showToast("Function not implemented", 'info', 2000);
+    setIsScriptActive(!isScriptActive);
+    setIsQuotesActive(false);
+    setQuotesScriptIndicatorPosition(30);
+  };
+
+  const handleTrashClick = () => {
+    showToast("Function not implemented", 'info', 2000);
+  };
+
+  const handlePostCreated = useCallback(async () => {
+    try {
+      const text = textAreaRef.current?.getText() || '';
+      if (text.trim()) {
+        const result = await createPost({ text: text.trim() });
+        if (result.success) {
+          // Post created successfully
+        }
+      }
+    } catch (error) {
+      console.error('Failed to create post:', error);
+    }
+  }, [createPost]);
+
+  const handleErrorDismiss = () => {
+    clearError();
+  };
+
+  // Mobile detection and redirection
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768); // md breakpoint
+    };
+
+    checkMobile(); // Set initial value
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Redirect mobile users to full mobile page
+  if (isMobile) {
+    return <MobilePage />;
+  }
+
+  return (
+    <ErrorBoundary>
+      <Header showLogin={true} />
+      <div className="my-10 mx-2 space-y-4.5">
+
+        {error && (
+          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <div className="text-red-500 mr-2">⚠️</div>
+                <p className="text-red-700">{error}</p>
+              </div>
+              <button
+                onClick={handleErrorDismiss}
+                className="text-red-500 hover:text-red-700"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        )}
+
+        <PillContainer className="mb-6.5">
+          <TopToolbar
+            activeFormat={activeFormat}
+            activeListFormat={activeListFormat}
+            isQuotesActive={isQuotesActive}
+            isScriptActive={isScriptActive}
+            indicatorPosition={indicatorPosition}
+            listIndicatorPosition={listIndicatorPosition}
+            quotesScriptIndicatorPosition={quotesScriptIndicatorPosition}
+            isSwitching={isSwitching}
+            isListSwitching={isListSwitching}
+            handleFormatClick={handleFormatClick}
+            handleListFormatClick={handleListFormatClick}
+            handleQuotesClick={handleQuotesClick}
+            handleScriptClick={handleScriptClick}
+            handleTrashClick={handleTrashClick}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+
+          <MainTextArea ref={textAreaRef} onPostCreated={handlePostCreated} />
+
+          <BottomToolbar textAreaRef={textAreaRef as React.RefObject<MainTextAreaRef>} onPostCreated={handlePostCreated} />
+        </PillContainer>
+
+        {isLoading && posts.length === 0 && (
+          <div className="flex justify-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          </div>
+        )}
+
+        {posts.map((post: { id?: string; profileImageUrl: string; username: string; timestamp: string; mood: string; text: string }, index: number) => (
+          <Post
+            key={post.id || index}
+            profileImageUrl={post.profileImageUrl}
+            username={post.username}
+            timestamp={post.timestamp}
+            mood={post.mood}
+            text={post.text}
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        ))}
+
+        {!isLoading && posts.length === 0 && !error && (
+          <div className="text-center py-12 text-gray-500">
+            <p>No posts yet. Be the first to share something!</p>
+          </div>
+        )}
+
+      </div>
+    </ErrorBoundary>
   );
 }

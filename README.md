@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 foo-rum - Senior Frontend Developer Challenge
 
-## Getting Started
+> **A modern, performant social media platform built with cutting-edge React patterns and smooth animations**
 
-First, run the development server:
+[![Next.js](https://img.shields.io/badge/Next.js-15.5.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.1.0-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🎯 **Challenge Overview**
+
+This project demonstrates my expertise in building **enterprise-grade frontend applications** with a focus on:
+- **Performance & Scalability** - Optimized rendering and state management
+- **User Experience** - Smooth animations and intuitive interactions
+- **Code Quality** - Clean architecture and maintainable code
+- **Modern Patterns** - Latest React 19 features and best practices
+
+## ✨ **Live Demo**
+
+🔗 **[View Live Application](https://foo-rum-atlys.web.app/)**
+
+## 🏗️ **Technical Architecture**
+
+### **Frontend Stack**
+- **Next.js 15** with App Router for optimal performance
+- **React 19** with latest concurrent features
+- **TypeScript** for type safety and developer experience
+- **Tailwind CSS 4** for utility-first styling
+- **Zustand** for lightweight state management
+
+### **Key Design Patterns**
+- **Component Composition** - Reusable, composable UI components
+- **Custom Hooks** - Business logic separation and reusability
+- **Service Layer** - Clean API abstraction and error handling
+- **Context API** - Efficient state sharing without prop drilling
+- **Error Boundaries** - Graceful error handling and recovery
+
+## 🎨 **UI/UX Highlights**
+
+### **Smooth Animations & Micro-interactions**
+- **Indicator Transitions** - Smooth sliding indicators for toolbar states
+- **Toast Notifications** - Elegant slide-in/out animations
+- **Hover Effects** - Subtle opacity and scale transitions
+
+### **Design System**
+- **Consistent Spacing** - 4px grid system for pixel-perfect layouts
+- **Color Palette** - Semantic color usage with proper contrast
+- **Typography** - Inter font with optimized line heights
+- **Component Variants** - Flexible component APIs with multiple variants
+
+## 🚧 **Technical Challenges & Solutions**
+
+### **1. Complex Toolbar State Management**
+**Challenge:** Managing multiple toolbar states (format, lists, quotes) with smooth indicator animations
+
+**Solution:** Implemented a sophisticated state machine with position calculations and transition timing
+```typescript
+const handleFormatClick = (format: string) => {
+  setActiveFormat(activeFormat === format ? null : format);
+  setIndicatorPosition(format === 'bold' ? 0 : format === 'italic' ? 30 : 60);
+  setIsSwitching(true);
+  setTimeout(() => setIsSwitching(false), 300);
+};
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### **2. Authentication Flow Integration**
+**Challenge:** Seamless authentication integration with modal management and toast notifications
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Solution:** Context-based auth state with proper error handling and user feedback
+```typescript
+const { isAuthenticated, logout } = useAuthContext();
+const { showToast } = useToast();
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 **Installation & Development**
 
-## Learn More
+```bash
+# Clone the repository
+git clone https://github.com/vivekkumardhakad/foo-rum.git
+cd foo-rum
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+pnpm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start development server
+pnpm dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Build for production
+pnpm build
 
-## Deploy on Vercel
+# Run tests
+pnpm test
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🌟 **What Makes This Special**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### **For Me:**
+- **Production-Ready Code** - Clean, maintainable, and scalable architecture
+- **Modern Best Practices** - Latest React patterns and performance optimizations
+- **Attention to Detail** - Smooth animations, proper error handling, and user experience
+- **Problem-Solving Skills** - Complex state management and real-time interactions
+
+
+## 📞 **Let's Connect**
+
+**Vivekkumar Dhakad** - Frontend Developer
+
+- 💼 **[LinkedIn](linkedin.com/in/vivekkumar-dhakad-421234189)**
+- 📧 **Email: dhakadv06@gmail.com**
+- 🐙 **GitHub: [@vivekkumar](https://github.com/dhakadv06)**
+
+---
+
+<div align="center">
+
+**Built with ❤️ and ☕ by Vivekkumar Dhakad**
+
+*Ready to bring this level of craftsmanship to your team!*
+
+[![GitHub stars](https://img.shields.io/github/stars/vivekkumardhakad/foo-rum?style=social)](https://github.com/dhakadv06/foo-rum)
+[![GitHub forks](https://img.shields.io/github/forks/vivekkumardhakad/foo-rum?style=social)](https://github.com/dhakadv06/foo-rum)
+
+</div>
